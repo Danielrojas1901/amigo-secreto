@@ -3,6 +3,9 @@ FROM python:3.12-alpine
 WORKDIR /app
 COPY app.py /app/app.py
 
+# curl para el healthcheck (la imagen alpine no lo trae)
+RUN apk add --no-cache curl
+
 # usuario sin privilegios + carpeta de datos
 RUN adduser -D -u 10001 duende \
     && mkdir -p /data \
